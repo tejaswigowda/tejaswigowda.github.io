@@ -70,6 +70,13 @@ for (const url of ['https://arxiv.org/abs/2610.38144', 'https://arxiv.org/abs/25
   assert.ok(source.includes('Tejaswi Gowda') && abstract, `${url}: author or abstract missing`);
   assert.doesNotMatch(abstract, /this http URL|\\textbf/i, `${url}: abstract has a rendering artifact`);
 }
+const webcliPaper = responses.get('https://arxiv.org/html/2608.28950v2');
+const webcliAbstract = webcliPaper.match(/<div id="abstract1" class="ltx_abstract">([\s\S]*?)<\/div>/i)?.[1];
+assert.ok(webcliPaper.includes('Tejaswi Gowda') && webcliAbstract, 'Web-CLI paper: author or abstract missing');
+assert.match(webcliAbstract, /Transformers\.js/);
+assert.doesNotMatch(webcliAbstract, /this http URL|\\textbf/i, 'Web-CLI paper: abstract has a rendering artifact');
+const martiny = responses.get('https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866240/full');
+assert.ok(martiny.includes('Tejaswi Gowda') && martiny.includes('MaRTiny') && martiny.includes('10.3389/fenvs.2022.866240'), 'MaRTiny: author, title, or DOI missing');
 for (const url of ['https://patents.google.com/patent/US12718553B2/en', 'https://patents.google.com/patent/US8601417B2/en', 'https://patents.google.com/patent/US8181133B2/en']) {
   assert.ok(responses.get(url).includes('Tejaswi Gowda'), `${url}: inventor not found`);
 }
