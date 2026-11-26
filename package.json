@@ -1,0 +1,13 @@
+{
+  "name": "tejaswigowda-homepage",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "blog-webcli": "https://codeload.github.com/tejaswigowda/blog-webCLI/tar.gz/7324dde7bc7b5aefa3cbaa3554321df6f925c342"
+  }
+}

@@ -1,0 +1,17 @@
+name: Verify homepage
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      - run: npm run build
+      - run: git diff --exit-code -- CNAME index.html home/index.html projects/index.html index/posts.json
